@@ -30,7 +30,7 @@ cp -r skills/delulu-prompting ~/.claude/skills/
 Or, once the repository is public, with the skills CLI:
 
 ```sh
-npx skills add <your-github-user>/delulu-prompting
+npx skills add PainterinoGit/delulu-prompting
 ```
 
 The skill is a single `SKILL.md` with no dependencies. It follows the open Agent
