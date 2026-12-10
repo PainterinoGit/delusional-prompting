@@ -12,6 +12,10 @@ definition of "done". You get one prompt to copy.
 
 Works with Claude Code and any agent that reads `SKILL.md` files.
 
+<p align="center">
+  <img src="assets/flow.svg" width="100%" alt="Your sentence passes through anchor, context, evidence and a nine-point template, and comes out as one copyable prompt. New rules feed the next run.">
+</p>
+
 ## Contents
 
 - [Install](#install)
