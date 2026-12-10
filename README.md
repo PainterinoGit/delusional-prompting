@@ -2,6 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-black.svg)](skills/delusional-prompting/SKILL.md)
+[![GitHub stars](https://img.shields.io/github/stars/PainterinoGit/delusional-prompting?style=flat)](https://github.com/PainterinoGit/delusional-prompting/stargazers)
+[![skills.sh](https://img.shields.io/badge/skills.sh-install-black.svg)](https://skills.sh/painterinogit/delusional-prompting/delusional-prompting)
 
 > Small, safe questions get small, safe answers.
 
@@ -137,6 +139,12 @@ task is still open.
 
 This is a separate write-up in its own words and copies no one's text.
 
+## Star history
+
+[![Star history chart](https://api.star-history.com/svg?repos=PainterinoGit/delusional-prompting&type=Date)](https://star-history.com/#PainterinoGit/delusional-prompting&Date)
+
 ## License
 
 [MIT](LICENSE)
+
+<a href="https://ko-fi.com/painterino"><img src="https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="Support on Ko-fi" /></a>
