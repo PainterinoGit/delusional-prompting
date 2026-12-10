@@ -1,69 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-labelledby="t d">
-  <title id="t">How the delusional-prompting skill works</title>
-  <desc id="d">Your sentence passes through four steps: anchor, context, evidence and a nine-point template, and comes out as one copyable prompt. New rules feed the next run.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 352" width="880" height="352" role="img" aria-labelledby="t d">
+  <title id="t">How delusional-prompting works</title>
+  <desc id="d">You write one sentence and the skill adds one why. It reads the project's rules and git status, checks facts with sources or marks them not proven, and returns a nine-point prompt to copy. The next run reads the new rules.</desc>
   <style>
-    :root { --fg:#1f2328; --mute:#59636e; --line:#d0d7de; --box:#f6f8fa; --acc:#8250df; --accbg:#fbefff; }
+    svg { --fg:#1d2125; --fg2:#4d5560; --mute:#7a828c; --line:rgba(29,33,37,.12); --card:#f6f7f8; --doc:#ffffff; --acc:#c4321f; }
     @media (prefers-color-scheme: dark) {
-      :root { --fg:#e6edf3; --mute:#9198a1; --line:#3d444d; --box:#151b23; --acc:#ab7df8; --accbg:#2a1f3d; }
+      svg { --fg:#e6e9ec; --fg2:#aab1ba; --mute:#7d858f; --line:rgba(230,233,236,.14); --card:#151a21; --doc:#1b2129; --acc:#f07a5f; }
     }
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--fg); }
-    .h { font-size: 14px; font-weight: 600; text-anchor: middle; }
-    .s { font-size: 11px; fill: var(--mute); text-anchor: middle; }
-    .c { font-size: 10.5px; text-anchor: middle; }
-    .box, .chip { fill: var(--box); stroke: var(--line); stroke-width: 1.5; }
-    .wire { stroke: var(--line); stroke-width: 2; fill: none; }
-    .loop { stroke: var(--acc); stroke-width: 1.5; fill: none; stroke-dasharray: 5 5; animation: flow 1.2s linear infinite; }
-    .dot { fill: var(--acc); }
-    .p { animation: pulse 6s infinite; }
-    @keyframes pulse {
-      0% { fill: var(--accbg); stroke: var(--acc); }
-      18% { fill: var(--box); stroke: var(--line); }
-      100% { fill: var(--box); stroke: var(--line); }
-    }
-    @keyframes flow { to { stroke-dashoffset: -20; } }
-    @media (prefers-reduced-motion: reduce) { .p, .loop { animation: none; } .dot { display: none; } }
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; fill: var(--fg2); }
+    .m { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .n { fill: var(--mute); }
+    .h { font-size: 14px; font-weight: 500; fill: var(--fg); }
+    .l { font-size: 13px; font-weight: 500; fill: var(--fg); }
+    .big { font-size: 28px; font-weight: 500; fill: var(--fg); font-variant-numeric: tabular-nums; }
+    .acc { fill: var(--acc); }
+    .card { fill: var(--card); stroke: var(--line); }
+    .doc { fill: var(--doc); stroke: var(--line); }
+    .rule { stroke: var(--line); }
+    .wire { stroke: var(--mute); stroke-width: 1.5; fill: none; }
+    .ink { stroke: var(--acc); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .head { fill: var(--mute); }
+    .a { animation: in .4s cubic-bezier(.2,.7,.2,1) both; transform-box: fill-box; }
+    .draw { stroke-dasharray: 1; animation: draw .8s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+    @keyframes draw { from { stroke-dashoffset: 1; } }
+    @media (prefers-reduced-motion: reduce) { .a, .draw { animation: none; } }
   </style>
 
-  <!-- loop back: new rules -->
-  <path class="loop" d="M760 62 C760 18, 250 18, 250 62" />
-  <text class="s" x="505" y="24">new rules feed the next run</text>
-
-  <!-- main wire -->
-  <line class="wire" x1="20" y1="95" x2="820" y2="95" />
-
-  <!-- steps -->
-  <rect class="box p" style="animation-delay:.44s" x="25" y="65" width="130" height="60" rx="10" />
-  <text class="h" x="90" y="91">Anchor</text><text class="s" x="90" y="108">your words, one why</text>
-
-  <rect class="box p" style="animation-delay:1.44s" x="185" y="65" width="130" height="60" rx="10" />
-  <text class="h" x="250" y="91">Context</text><text class="s" x="250" y="108">rules, git status, limits</text>
-
-  <rect class="box p" style="animation-delay:2.44s" x="345" y="65" width="130" height="60" rx="10" />
-  <text class="h" x="410" y="91">Evidence</text><text class="s" x="410" y="108">sources or "not proven"</text>
-
-  <rect class="box p" style="animation-delay:3.56s" x="510" y="65" width="160" height="60" rx="10" />
-  <text class="h" x="590" y="91">Template</text><text class="s" x="590" y="108">nine fixed points</text>
-
-  <rect class="box p" style="animation-delay:4.63s" x="700" y="65" width="120" height="60" rx="10" />
-  <text class="h" x="760" y="91">Prompt</text><text class="s" x="760" y="108">one block to copy</text>
-
-  <!-- template expands into nine points -->
-  <path class="wire" d="M590 125 L590 150 M50 150 L790 150" />
-  <g>
-    <rect class="chip p" style="animation-delay:3.60s" x="12"  y="165" width="84" height="40" rx="8" /><text class="c" x="54"  y="181">1</text><text class="c" x="54"  y="196">Ambition</text>
-    <rect class="chip p" style="animation-delay:3.70s" x="104" y="165" width="84" height="40" rx="8" /><text class="c" x="146" y="181">2</text><text class="c" x="146" y="196">Limits</text>
-    <rect class="chip p" style="animation-delay:3.80s" x="196" y="165" width="84" height="40" rx="8" /><text class="c" x="238" y="181">3</text><text class="c" x="238" y="196">Evidence</text>
-    <rect class="chip p" style="animation-delay:3.90s" x="288" y="165" width="84" height="40" rx="8" /><text class="c" x="330" y="181">4</text><text class="c" x="330" y="196">Alternatives</text>
-    <rect class="chip p" style="animation-delay:4.00s" x="380" y="165" width="84" height="40" rx="8" /><text class="c" x="422" y="181">5</text><text class="c" x="422" y="196">Plan</text>
-    <rect class="chip p" style="animation-delay:4.10s" x="472" y="165" width="84" height="40" rx="8" /><text class="c" x="514" y="181">6</text><text class="c" x="514" y="196">Done means</text>
-    <rect class="chip p" style="animation-delay:4.20s" x="564" y="165" width="84" height="40" rx="8" /><text class="c" x="606" y="181">7</text><text class="c" x="606" y="196">Reviewer</text>
-    <rect class="chip p" style="animation-delay:4.30s" x="656" y="165" width="84" height="40" rx="8" /><text class="c" x="698" y="181">8</text><text class="c" x="698" y="196">New rules</text>
-    <rect class="chip p" style="animation-delay:4.40s" x="748" y="165" width="84" height="40" rx="8" /><text class="c" x="790" y="181">9</text><text class="c" x="790" y="196">Anchor check</text>
+  <!-- 01 anchor: your sentence, one why -->
+  <g class="a">
+    <rect class="card" x="16.5" y="40.5" width="224" height="124" rx="12" />
+    <text x="32" y="66">You write</text><text class="m n" x="224" y="66" text-anchor="end">01</text>
+    <text class="m h" x="32" y="94">add an export button</text>
+    <text class="m h" x="32" y="114">to the reports page</text>
   </g>
-  <text class="s" x="420" y="235">Small, safe questions get small, safe answers.</text>
+  <g class="a" style="animation-delay:.5s">
+    <path class="ink" d="M32 142 L37 133 L42 142" />
+    <text class="acc" x="48" y="142">why: finance exports by hand</text>
+  </g>
 
-  <!-- travelling dot -->
-  <circle class="dot" r="6" cx="0" cy="0">
-    <animateMotion dur="6s" repeatCount="indefinite" path="M20 95 L820 95" keyPoints="0;1;1" keyTimes="0;0.833;1" calcMode="linear" />
-  </circle>
+  <!-- what it scored -->
+  <g class="a" style="animation-delay:4.6s">
+    <text x="16" y="232">Blind review, one task</text>
+    <text class="big" x="16" y="268">13/14</text>
+    <text class="n" x="16" y="290">the bare sentence got 4</text>
+  </g>
+
+  <!-- 01 -> 02 -->
+  <g class="a" style="animation-delay:.8s">
+    <path class="wire" d="M240 80 H266" /><path class="head" d="M272 80 l-7 -4 v8 z" />
+  </g>
+
+  <!-- 02 context -->
+  <g class="a" style="animation-delay:1s">
+    <rect class="card" x="272.5" y="40.5" width="200" height="80" rx="12" />
+    <text class="h" x="288" y="66">Reads the project</text><text class="m n" x="456" y="66" text-anchor="end">02</text>
+    <text class="m" x="288" y="88">AGENTS.md, git status,</text>
+    <text class="m" x="288" y="104">files the task touches</text>
+  </g>
+
+  <!-- 02 -> 03 -->
+  <g class="a" style="animation-delay:1.3s">
+    <path class="wire" d="M372 120 V142" /><path class="head" d="M372 148 l-4 -7 h8 z" />
+  </g>
+
+  <!-- 03 evidence -->
+  <g class="a" style="animation-delay:1.5s">
+    <rect class="card" x="272.5" y="148.5" width="200" height="80" rx="12" />
+    <text class="h" x="288" y="174">Checks the facts</text><text class="m n" x="456" y="174" text-anchor="end">03</text>
+    <text x="288" y="196">a source for every claim,</text>
+    <text x="288" y="212">or it says "not proven"</text>
+  </g>
+
+  <!-- 03 -> 04 -->
+  <g class="a" style="animation-delay:1.8s">
+    <path class="wire" d="M472 188 H490" /><path class="head" d="M496 188 l-7 -4 v8 z" />
+  </g>
+
+  <!-- 04 the prompt you copy -->
+  <g class="a" style="animation-delay:2s">
+    <rect class="doc" x="496.5" y="24.5" width="367" height="312" rx="14" />
+    <text class="h" x="516" y="52">Prompt to copy</text>
+    <rect x="834.5" y="38.5" width="10" height="12" rx="2" fill="none" stroke="var(--mute)" stroke-width="1.5" />
+    <rect x="838.5" y="42.5" width="10" height="12" rx="2" fill="var(--doc)" stroke="var(--mute)" stroke-width="1.5" />
+    <path class="rule" d="M497 68.5 H863" />
+  </g>
+  <g class="a" style="animation-delay:2.3s"><text class="m n" x="516" y="96">1</text><text class="l" x="540" y="96">Ambition</text><text x="652" y="96">nobody clicks export at all</text></g>
+  <g class="a" style="animation-delay:2.45s"><text class="m n" x="516" y="122">2</text><text class="l" x="540" y="122">Limits</text><text x="652" y="122">no new deps, others' edits stay</text></g>
+  <g class="a" style="animation-delay:2.6s"><text class="m n" x="516" y="148">3</text><text class="l" x="540" y="148">Evidence</text><text x="652" y="148">finance usage: not proven</text></g>
+  <g class="a" style="animation-delay:2.75s"><text class="m n" x="516" y="174">4</text><text class="l" x="540" y="174">Alternatives</text><text x="652" y="174">CSV, email, or build nothing</text></g>
+  <g class="a" style="animation-delay:2.9s"><text class="m n" x="516" y="200">5</text><text class="l" x="540" y="200">Plan</text><text x="652" y="200">every piece, questions first</text></g>
+  <g class="a" style="animation-delay:3.05s"><text class="m n" x="516" y="226">6</text><text class="l" x="540" y="226">Done means</text><text x="652" y="226">totals match the report page</text></g>
+  <g class="a" style="animation-delay:3.2s"><text class="m n" x="516" y="252">7</text><text class="l" x="540" y="252">Reviewer</text><text x="652" y="252">a second agent checks 6</text></g>
+  <g class="a" style="animation-delay:3.35s"><text class="m n" x="516" y="278">8</text><text class="l" x="540" y="278">New rules</text><text x="652" y="278">for you to confirm</text></g>
+  <g class="a" style="animation-delay:3.5s"><text class="m n" x="516" y="304">9</text><text class="l" x="540" y="304">Anchor check</text><text x="652" y="304">still the export button?</text></g>
+
+  <!-- the one thing that must be true from outside -->
+  <path class="ink draw" pathLength="1" style="animation-delay:3.9s" d="M838 221 L842 225 L850 215" />
+
+  <!-- new rules feed the next run -->
+  <path class="ink draw" pathLength="1" style="animation-delay:4.2s" d="M496 274 H256 V100 H266" />
+  <g class="a" style="animation-delay:4.8s">
+    <path d="M272 100 l-7 -4 v8 z" fill="var(--acc)" />
+    <text class="acc" x="376" y="296" text-anchor="middle">the next run reads the new rules</text>
+  </g>
 </svg>

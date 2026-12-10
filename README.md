@@ -13,7 +13,7 @@ definition of "done". You get one prompt to copy.
 Works with Claude Code and any agent that reads `SKILL.md` files.
 
 <p align="center">
-  <img src="assets/flow.svg" width="100%" alt="Your sentence passes through anchor, context, evidence and a nine-point template, and comes out as one copyable prompt. New rules feed the next run.">
+  <img src="assets/flow.svg" width="100%" alt="You write one sentence and the skill adds the why, reads the project, checks the facts and returns a nine-point prompt to copy. The next run reads the new rules.">
 </p>
 
 ## Contents
@@ -59,7 +59,7 @@ Triggers: "delulu", "go delusional", "think bigger", "make this deeper",
 
 1. **Anchor.** Your words stay unchanged as the anchor sentence. If the why is
    missing, the skill asks exactly one question.
-2. **Context.** It quietly reads the project's rules file, `git status` and the
+2. **Context.** It reads the project's rules file, `git status` and the
    files the task touches, and notes limits, rejected ideas and other people's
    unsaved changes.
 3. **Evidence.** When the task needs facts (market, numbers, prior art), it
@@ -70,7 +70,7 @@ Triggers: "delulu", "go delusional", "think bigger", "make this deeper",
 | # | Point | What it forces |
 |---|---|---|
 | 1 | Ambition | 2-3 over-the-top versions, plus the core that works today |
-| 2 | Limits | Rules and non-goals read from files; breaking one becomes a request, not a plan |
+| 2 | Limits | Rules and non-goals read from files; breaking one needs your explicit OK |
 | 3 | Evidence | A source for every claim, otherwise "not proven" |
 | 4 | Alternatives | At least three, including "build nothing new", each with the cheapest experiment that disproves it |
 | 5 | Plan | Every piece in one place, assumptions marked, open questions asked first |
@@ -112,15 +112,17 @@ blind reviewer (a model) scoring seven criteria, 14 points max.
 | "Go deeper" prompt alone | 7 |
 | The bare sentence | 4 |
 
-Single lines did the work (read the limits, alternatives including "build
-nothing", an outside done criterion, "not proven"), not the number of stages.
-One task and one run per method is a tendency, not proof. Results on your own
-tasks are welcome as issues.
+The points came from single lines: reading the limits, an alternative that
+builds nothing, a done criterion checked from outside, and writing "not proven".
+The three-stage chain scored the same as the template alone. With one task and
+one run per method, this shows a tendency at most. Results on your own tasks
+are welcome as issues.
 
 ## When not to use it
 
 Bug fixes, typos and tasks that are already precisely specified. The skill
-adds thinking, not speed.
+makes the agent think longer before it starts, which only pays off when the
+task is still open.
 
 ## Related work and credits
 
