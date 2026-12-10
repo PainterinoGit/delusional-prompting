@@ -1,9 +1,9 @@
 ---
-name: delulu-prompting
+name: delusional-prompting
 description: Turns a small, safe feature idea or prompt into a bolder, deeper one before any work starts. Reads the project's limits first (rules, rejected ideas, unsaved changes), then fills one fixed template - ambition, limits, evidence, alternatives, plan, an outside "done" criterion, reviewer, new rules - and returns it as one copyable prompt. Use when the user says "delulu", "go delusional", "think bigger", "make this deeper", "improve this prompt", or when brainstorming features and the idea feels small and safe. Not for bug fixes, typos or tasks that are already precisely specified.
 ---
 
-# Delulu Prompting
+# Delusional Prompting
 
 Small, safe questions get small, safe answers. This skill asks for the seemingly
 impossible first, then pins the work down so it actually gets finished.
@@ -28,13 +28,12 @@ one run per method, a model as reviewer: a tendency, not proof.
    contributing notes), `git status`. Note: limits, rejected ideas, non-goals,
    other people's unsaved changes. Without a repo, take them from the conversation.
 3. **Get evidence when the task needs facts** (market, hype, numbers, prior art).
-   Search the web yourself first. For gaps use a research tool you have, such as
-   one that reads video, forum or social pages. For "what is hot" questions start
-   open (charts, videos, streams from the last weeks), not inside one tag list,
-   then cross-check single pages. Name every source and say what it does not show.
-   If data is missing, say so and name the measurement that would provide it. Do
-   not turn trend traces into proof. A ranking by player count is not a wishlist
-   ranking.
+   Search the web yourself first; for gaps use any research tool you have. For
+   "what is hot" questions start broad (charts, videos, discussions from the last
+   weeks), not inside one category, then cross-check single sources. Name every
+   source and say what it does not show. If data is missing, say so and name the
+   measurement that would provide it. Do not turn trend traces into proof, and do
+   not swap one metric for another (popularity is not demand).
 4. **Fill the template** below and output it as one code block.
 5. **After the run:** have the user confirm the new rules and store them (memory
    file, the project's agent instructions, or a test). Planning the build is a
