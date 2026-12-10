@@ -139,10 +139,6 @@ task is still open.
 
 This is a separate write-up in its own words and copies no one's text.
 
-## Star history
-
-[![Star history chart](https://api.star-history.com/svg?repos=PainterinoGit/delusional-prompting&type=Date)](https://star-history.com/#PainterinoGit/delusional-prompting&Date)
-
 ## License
 
 [MIT](LICENSE)
